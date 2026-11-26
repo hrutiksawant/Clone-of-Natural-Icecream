@@ -3,11 +3,30 @@
     padding: 0;
     box-sizing: border-box;
 }
-.INGREDIENT_STORY{
-    width: 100%;
-    height: 100vh;
-    background-color: #f5f5f5;
+
+.navbar{
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
+    height: 80px;
+    padding: 0 40px;
+    background-color: #F4D9A0;
+    border-bottom: 3px solid #C8792C;
+}
+.nav-link{
+    list-style: none;
+    display: flex;
+    gap: 50px;
+}
+.nav-link a{
+    text-decoration: none;
+    color: #fafcf9;
+    font-weight: 600;
+}
+
+.logo{
+    color:#8c5d0a;
+    font-size: 24px;
+    FONT-WEIGHT: 800;
+    LETTER-SPACING: 1PX;
 }
