@@ -1,82 +1,1439 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Natural Ice Cream</title>
-    <link rel="stylesheet" href="style.css" />
-    <!-- fontawesom cdn -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NATURALS Ice Cream — Taste the Original | Artisanal Fruit Ice Creams</title>
+  <meta name="description" content="Handcrafted artisanal Indian ice creams made with only 3 ingredients: Real Fruits, Pure Milk, and Natural Sugar. Taste the Original since 1984." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Fixed invisible anchor so closing :target modals never jumps scroll position -->
+  <span id="close" class="modal-anchor-reset" aria-hidden="true"></span>
 
+  <!-- Global Pure-CSS State Toggles (Cart Drawer & Mobile Nav) -->
+  <input type="checkbox" id="cart-toggle" class="sr-only" aria-label="Toggle shopping cart" />
+  <input type="checkbox" id="nav-toggle" class="sr-only" aria-label="Toggle mobile navigation" />
 
+  <!-- =====================================================================
+       1. TOP ANNOUNCEMENT BAR
+  ====================================================================== -->
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <p class="announcement-text">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        *This is only a brand name and does not represent its true nature. · Free Dry-Ice Delivery Above ₹499
+      </p>
+      <div class="announcement-links">
+        <a href="#store-locator">Find a Parlour</a>
+        <span class="divider" aria-hidden="true">|</span>
+        <a href="#franchise">Franchise Inquiry</a>
+      </div>
+    </div>
+  </div>
 
-    <nav>
-        <div class="navbar">
-            <div class="navList">
-                <a href="#" class="navitem">HOME</a>
-            </div><div class="navList">
-                <a href="#" class="navitem">TREE TO TREAT</a>
-            </div><div class="navList">
-                <a href="#" class="navitem">LEGACY</a>
-            </div><div class="navList">
-                <a href="#" class="navitem">PRODUCT</a>
-            </div><div class="navList">
-                <a href="#" class="navitem">MALAI</a>
-            </div><div class="navList">
-                <a href="#" class="navitem">STORE LOCATOR</a>
-            </div>
+  <!-- =====================================================================
+       2. STICKY GLASSMORPHIC HEADER
+  ====================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" aria-label="Naturals Ice Cream Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="18" r="17" fill="#E8F3EC" stroke="#1E6B3B" stroke-width="1.5" />
+            <path d="M18 8C12.5 11.2 10 16.5 11.4 22C12.2 25.1 15 27.3 18 28C21 27.3 23.8 25.1 24.6 22C26 16.5 23.5 11.2 18 8Z" fill="#1E6B3B" />
+            <path d="M18 11.5V27.5M18 17L22 14.2M18 21L14 18.2" stroke="#FAF8F4" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">NATURALS</span>
+          <span class="brand-tagline">Taste the Original</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#tree-to-treat">Tree To Treat</a>
+        <a href="#our-legacy">Our Legacy</a>
+        <a href="#flavours">Flavours</a>
+        <a href="#modal-malai-magic">Malai Magic</a>
+        <a href="#store-locator">Store Locator</a>
+        <a href="#franchise">Franchise</a>
+      </nav>
+
+      <div class="header-actions">
+        <form class="header-search" action="#flavours" role="search">
+          <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.8" />
+            <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <input type="search" placeholder="Search Sitaphal, Mango…" aria-label="Search ice cream flavours" />
+        </form>
+
+        <label for="cart-toggle" class="cart-btn" role="button" tabindex="0" aria-label="Open shopping cart with 2 items">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 7H18L19 20H5L6 7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+            <path d="M9 7V5C9 3.34315 10.3431 2 12 2C13.6569 2 15 3.34315 15 5V7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <span class="cart-label">Cart</span>
+          <span class="cart-badge">2</span>
+        </label>
+
+        <label for="nav-toggle" class="mobile-menu-btn" role="button" tabindex="0" aria-label="Open navigation menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-drawer">
+      <a href="#tree-to-treat">Tree To Treat</a>
+      <a href="#our-legacy">Our Legacy</a>
+      <a href="#flavours">Flavours</a>
+      <a href="#modal-malai-magic">Malai Magic</a>
+      <a href="#store-locator">Store Locator</a>
+      <a href="#franchise">Franchise</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =====================================================================
+         3. HERO CAROUSEL SECTION (Scroll-Snap + Auto-Slide + Slide Links)
+    ====================================================================== -->
+    <section class="hero-section" aria-label="Featured Seasonal Campaigns">
+      <div class="container">
+        <div class="hero-carousel-wrapper">
+          <div class="hero-track">
+            <!-- Slide 1: User's Original Tree to Treat Hero -->
+            <article id="slide-1" class="hero-slide hero-slide-2">
+              <div class="hero-content">
+                <div class="hero-badges">
+                  <span class="pill-badge pill-gold">Since 1984</span>
+                  <span class="pill-badge pill-mint">The Original Flavour Or Nothing</span>
+                </div>
+                <h1>Tree to Treat — <em>Only 3 Ingredients: Fruit, Milk &amp; Sugar</em></h1>
+                <p>
+                  No artificial flavours, no synthetic colours, and no stabilizers. Just honest Indian
+                  fruits paired with farm-fresh dairy and pure pharma sugar.
+                </p>
+                <div class="hero-cta-group">
+                  <a href="#flavours" class="btn btn-primary">Explore Flavours</a>
+                  <a href="#ingredient_story" class="btn btn-outline-light">Ingredient Story</a>
+                </div>
+              </div>
+              <div class="hero-visual">
+                <div class="hero-image-frame">
+                  <img
+                    src="assets/farmer.png"
+                    alt="Orchard farmer harvesting fresh fruits for Naturals Ice Cream"
+                  />
+                  <div class="floating-stat-card">
+                    <span class="stat-kicker">Purity Promise</span>
+                    <strong>3 Simple Ingredients</strong>
+                    <small>Pure Milk · Real Fruits · Pharma Sugar</small>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 2 -->
+            <article id="slide-2" class="hero-slide hero-slide-1">
+              <div class="hero-content">
+                <div class="hero-badges">
+                  <span class="pill-badge pill-gold">#LabourOfLove</span>
+                  <span class="pill-badge pill-mint">Seasonal Harvest</span>
+                </div>
+                <h1>Handpicked Fresh Sitaphal — <em>All the way from Saswad</em></h1>
+                <p>
+                  De-seeded by hand and folded into velvety pure milk within hours of harvest.
+                  Experience the grainy, sweet richness of Maharashtra’s finest custard apples.
+                </p>
+                <div class="hero-cta-group">
+                  <a href="#flavours" class="btn btn-primary">Order Now</a>
+                  <a href="#modal-sitaphal" class="btn btn-outline-light">Ingredient Story</a>
+                </div>
+              </div>
+              <div class="hero-visual">
+                <div class="hero-image-frame">
+                  <img
+                    src="assets/Sitaphal_Lid.jpg"
+                    alt="Handpicked Fresh Sitaphal Ice Cream Tub"
+                  />
+                  <div class="floating-stat-card">
+                    <span class="stat-kicker">Origin</span>
+                    <strong>Saswad Orchards, Pune</strong>
+                    <small>100% Real Custard Apple Pulp</small>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 3 -->
+            <article id="slide-3" class="hero-slide hero-slide-3">
+              <div class="hero-content">
+                <div class="hero-badges">
+                  <span class="pill-badge pill-gold">Fan Favourites</span>
+                  <span class="pill-badge pill-mint">Orchard Direct</span>
+                </div>
+                <h1>Tender Coconut &amp; Alphonso Mango — <em>Taste the Original</em></h1>
+                <p>
+                  From tender malai sourced along Kerala’s coastline to GI-tagged Ratnagiri
+                  Alphonso mangoes, every tub captures peak-season tropical bliss.
+                </p>
+                <div class="hero-cta-group">
+                  <a href="#flavours" class="btn btn-primary">Order Family Tubs</a>
+                  <a href="#modal-alphonso" class="btn btn-outline-light">View Nutrition</a>
+                </div>
+              </div>
+              <div class="hero-visual">
+                <div class="hero-image-frame">
+                  <img
+                    src="assets/TOP-10-BEST-FLAVOURS-OF-NATURALS-ICE-CREAM-YOU-SHOULD-TRY.png"
+                    alt="Naturals Top 10 Signature Ice Cream Flavours"
+                  />
+                  <div class="floating-stat-card">
+                    <span class="stat-kicker">Sourced From</span>
+                    <strong>Ratnagiri &amp; Kerala</strong>
+                    <small>Delivered in Dry-Ice Packs</small>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Hero Navigation Dots -->
+          <div class="hero-dots" aria-label="Slide navigation">
+            <a href="#slide-1" class="hero-dot" aria-label="Go to Slide 1: Sitaphal"></a>
+            <a href="#slide-2" class="hero-dot" aria-label="Go to Slide 2: Tree to Treat"></a>
+            <a href="#slide-3" class="hero-dot" aria-label="Go to Slide 3: Coconut & Mango"></a>
+          </div>
         </div>
-    </nav>
-    
-
-
-    <header class="header">
-        <img src="./assets/farmer.png" alt="farmer" class="farmer">
-    </header>
-
-
-    <section id="franchies">
-        <div class="franchiesSection">
-            <img src="./assets/boat.png" alt="franchies">
-        </div>
+      </div>
     </section>
 
+    <!-- =====================================================================
+         4. INTERACTIVE FLAVOUR CATALOGUE GRID (PURE-CSS FILTER & SIZE TOGGLE)
+    ====================================================================== -->
+    <section id="flavours" class="catalogue-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Freshly Churned Catalogue</span>
+            <h2>Signature Artisanal Flavours</h2>
+          </div>
+          <p class="section-subtitle">
+            Filter by collection, choose your pack size (100ml Cup, 500ml Tub, or 750ml Family Pack),
+            and explore each fruit’s orchard story.
+          </p>
+        </div>
 
+        <!-- Hidden Category Filter Radios (Sibling to .category-tabs & .flavour-grid) -->
+        <input type="radio" name="category" id="cat-all" class="cat-radio" checked />
+        <input type="radio" name="category" id="cat-round" class="cat-radio" />
+        <input type="radio" name="category" id="cat-seasonal" class="cat-radio" />
+        <input type="radio" name="category" id="cat-festive" class="cat-radio" />
+        <input type="radio" name="category" id="cat-friday" class="cat-radio" />
+        <input type="radio" name="category" id="cat-sugarfree" class="cat-radio" />
 
-    <section id="ingredient_story">
-        <div class="INGREDIENT_STORY">
-            <h1>INGREDIENT STORY</h1>
-            <div class="rowIngredientStory">
-                <div class="col">
-                    <div class="iconingredientstory">
-                        <i class="fa-solid fa-wine-bottle"></i>
+        <div class="category-tabs" role="tablist" aria-label="Flavour Categories">
+          <label for="cat-all" class="cat-tab" role="tab">All Flavours</label>
+          <label for="cat-round" class="cat-tab" role="tab">Round The Year</label>
+          <label for="cat-seasonal" class="cat-tab" role="tab">Seasonal</label>
+          <label for="cat-festive" class="cat-tab" role="tab">Festive Special</label>
+          <label for="cat-friday" class="cat-tab" role="tab">Friday Funday</label>
+          <label for="cat-sugarfree" class="cat-tab" role="tab">No Added Sugar</label>
+        </div>
 
-                    </div>
-                    <h2>1. MILK</h2>
-                    <p>The milk that goes into Naturals ice cream comes from the same vendor for over four decades now. This makes our ice creams rich, creamy and most importantly, consistent.</p>
-                </div>
-                <div class="col">
-                    <div class="iconingredientstory">
-                        <i class="fa-solid fa-apple-whole"></i>
-                    </div>
-                    <h2>2. FRUITS</h2>
-                    <p>Fruit is in the DNA of Naturals Ice Cream. It’s what makes our ice creams unique and original. We go to great lengths to source fresh fruits only from their most popular locations.</p>
-                </div>
-                <div class="col">
-                    <div class="iconingredientstory">
-                        <i class="fa-solid fa-spoon"></i>
-                    </div>
-                    <h2>3. SUGAR</h2>
-                    <p>We use pharma sugar, which is so fine and pure that it’s certified to be used even in medicines. Because we make sure only the best makes its way into our scoops.</p>
-                </div>
+        <div class="flavour-grid">
+          <!-- CARD 1: Sitaphal -->
+          <article class="flavour-card cat-seasonal">
+            <div class="card-media">
+              <img src="assets/Sitaphal_Lid.jpg" alt="Sitaphal Custard Apple Ice Cream" loading="lazy" />
+              <span class="card-badge badge-seasonal">Seasonal</span>
+              <a href="#modal-sitaphal" class="card-eye-btn" title="Quick View Sitaphal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Quick View</a>
             </div>
-        </div>
-        <div class="INGREDIENT_STORY_IMG">
+            <div class="card-body">
+              <div class="card-title-row">
+                <h3>Sitaphal (Custard Apple)</h3>
+                <a href="#modal-sitaphal" class="info-link">Ingredients</a>
+              </div>
+              <p class="tasting-note">Hand-pulped Saswad custard apples with delicate grainy sweetness.</p>
 
+              <!-- Pure-CSS Pack Size Toggle -->
+              <div class="size-selector">
+                <input type="radio" name="size-sitaphal" id="sitaphal-100" class="size-radio" />
+                <input type="radio" name="size-sitaphal" id="sitaphal-500" class="size-radio" checked />
+                <input type="radio" name="size-sitaphal" id="sitaphal-750" class="size-radio" />
+
+                <div class="size-pills">
+                  <label for="sitaphal-100">100ml Cup</label>
+                  <label for="sitaphal-500">500ml Tub</label>
+                  <label for="sitaphal-750">750ml Pack</label>
+                </div>
+
+                <div class="card-footer-row">
+                  <div class="price-display">
+                    <span class="price price-100">₹90</span>
+                    <span class="price price-500">₹360</span>
+                    <span class="price price-750">₹510</span>
+                  </div>
+                  <label for="cart-toggle" class="btn-add-cart" role="button" tabindex="0">Add to Cart</label>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 2: Tender Coconut -->
+          <article class="flavour-card cat-round">
+            <div class="card-media">
+              <img src="assets/500GM_Ice-Cream-Container_Papaya-Pineapple_Lid-300x300.jpg" alt="Tender Coconut Ice Cream" loading="lazy" />
+              <span class="card-badge badge-round">Round The Year</span>
+              <a href="#modal-tender-coconut" class="card-eye-btn" title="Quick View Tender Coconut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Quick View</a>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <h3>Tender Coconut</h3>
+                <a href="#modal-tender-coconut" class="info-link">Ingredients</a>
+              </div>
+              <p class="tasting-note">Silky cream studded with soft, juicy malai from Kerala coconuts.</p>
+
+              <div class="size-selector">
+                <input type="radio" name="size-coconut" id="coconut-100" class="size-radio" />
+                <input type="radio" name="size-coconut" id="coconut-500" class="size-radio" checked />
+                <input type="radio" name="size-coconut" id="coconut-750" class="size-radio" />
+
+                <div class="size-pills">
+                  <label for="coconut-100">100ml Cup</label>
+                  <label for="coconut-500">500ml Tub</label>
+                  <label for="coconut-750">750ml Pack</label>
+                </div>
+
+                <div class="card-footer-row">
+                  <div class="price-display">
+                    <span class="price price-100">₹85</span>
+                    <span class="price price-500">₹340</span>
+                    <span class="price price-750">₹480</span>
+                  </div>
+                  <label for="cart-toggle" class="btn-add-cart" role="button" tabindex="0">Add to Cart</label>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 3: Alphonso Mango -->
+          <article class="flavour-card cat-seasonal">
+            <div class="card-media">
+              <img src="assets/Mango_Lid-1.jpg" alt="Alphonso Mango Ice Cream" loading="lazy" />
+              <span class="card-badge badge-seasonal">Seasonal</span>
+              <a href="#modal-alphonso" class="card-eye-btn" title="Quick View Alphonso Mango"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Quick View</a>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <h3>Alphonso Mango</h3>
+                <a href="#modal-alphonso" class="info-link">Ingredients</a>
+              </div>
+              <p class="tasting-note">Sun-ripened Ratnagiri Hapus mangoes blended into golden cream.</p>
+
+              <div class="size-selector">
+                <input type="radio" name="size-alphonso" id="alphonso-100" class="size-radio" />
+                <input type="radio" name="size-alphonso" id="alphonso-500" class="size-radio" checked />
+                <input type="radio" name="size-alphonso" id="alphonso-750" class="size-radio" />
+
+                <div class="size-pills">
+                  <label for="alphonso-100">100ml Cup</label>
+                  <label for="alphonso-500">500ml Tub</label>
+                  <label for="alphonso-750">750ml Pack</label>
+                </div>
+
+                <div class="card-footer-row">
+                  <div class="price-display">
+                    <span class="price price-100">₹95</span>
+                    <span class="price price-500">₹380</span>
+                    <span class="price price-750">₹540</span>
+                  </div>
+                  <label for="cart-toggle" class="btn-add-cart" role="button" tabindex="0">Add to Cart</label>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 4: Roasted Almond -->
+          <article class="flavour-card cat-round">
+            <div class="card-media">
+              <img src="assets/500g_Tub-Label_Salted-Caramel_Lid-300x300.jpg" alt="Roasted Almond Ice Cream" loading="lazy" />
+              <span class="card-badge badge-round">Round The Year</span>
+              <a href="#modal-roasted-almond" class="card-eye-btn" title="Quick View Roasted Almond"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Quick View</a>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <h3>Roasted Almond</h3>
+                <a href="#modal-roasted-almond" class="info-link">Ingredients</a>
+              </div>
+              <p class="tasting-note">Slow-roasted California almonds crushed into rich dairy caramel.</p>
+
+              <div class="size-selector">
+                <input type="radio" name="size-almond" id="almond-100" class="size-radio" />
+                <input type="radio" name="size-almond" id="almond-500" class="size-radio" checked />
+                <input type="radio" name="size-almond" id="almond-750" class="size-radio" />
+
+                <div class="size-pills">
+                  <label for="almond-100">100ml Cup</label>
+                  <label for="almond-500">500ml Tub</label>
+                  <label for="almond-750">750ml Pack</label>
+                </div>
+
+                <div class="card-footer-row">
+                  <div class="price-display">
+                    <span class="price price-100">₹90</span>
+                    <span class="price price-500">₹360</span>
+                    <span class="price price-750">₹510</span>
+                  </div>
+                  <label for="cart-toggle" class="btn-add-cart" role="button" tabindex="0">Add to Cart</label>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 5: Anjeer (Fig) -->
+          <article class="flavour-card cat-round">
+            <div class="card-media">
+              <img src="assets/500g_Tub-Label_Tender-Anjeer-300x300.jpg" alt="Anjeer Fig Ice Cream" loading="lazy" />
+              <span class="card-badge badge-round">Round The Year</span>
+              <a href="#modal-anjeer" class="card-eye-btn" title="Quick View Anjeer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Quick View</a>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <h3>Anjeer (Fig)</h3>
+                <a href="#modal-anjeer" class="info-link">Ingredients</a>
+              </div>
+              <p class="tasting-note">Plump sun-dried figs steeped in milk for a naturally honeyed crunch.</p>
+
+              <div class="size-selector">
+                <input type="radio" name="size-anjeer" id="anjeer-100" class="size-radio" />
+                <input type="radio" name="size-anjeer" id="anjeer-500" class="size-radio" checked />
+                <input type="radio" name="size-anjeer" id="anjeer-750" class="size-radio" />
+
+                <div class="size-pills">
+                  <label for="anjeer-100">100ml Cup</label>
+                  <label for="anjeer-500">500ml Tub</label>
+                  <label for="anjeer-750">750ml Pack</label>
+                </div>
+
+                <div class="card-footer-row">
+                  <div class="price-display">
+                    <span class="price price-100">₹90</span>
+                    <span class="price price-500">₹350</span>
+                    <span class="price price-750">₹495</span>
+                  </div>
+                  <label for="cart-toggle" class="btn-add-cart" role="button" tabindex="0">Add to Cart</label>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 6: Kala Jamun -->
+          <article class="flavour-card cat-seasonal">
+            <div class="card-media">
+              <img src="assets/Kala-Jamun-1.png" alt="Kala Jamun Ice Cream" loading="lazy" />
+              <span class="card-badge badge-seasonal">Seasonal</span>
+              <a href="#modal-kala-jamun" class="card-eye-btn" title="Quick View Kala Jamun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Quick View</a>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <h3>Kala Jamun</h3>
+                <a href="#modal-kala-jamun" class="info-link">Ingredients</a>
+              </div>
+              <p class="tasting-note">Tangy, vibrant monsoon jamun berries with a subtle pinch of rock salt.</p>
+
+              <div class="size-selector">
+                <input type="radio" name="size-jamun" id="jamun-100" class="size-radio" />
+                <input type="radio" name="size-jamun" id="jamun-500" class="size-radio" checked />
+                <input type="radio" name="size-jamun" id="jamun-750" class="size-radio" />
+
+                <div class="size-pills">
+                  <label for="jamun-100">100ml Cup</label>
+                  <label for="jamun-500">500ml Tub</label>
+                  <label for="jamun-750">750ml Pack</label>
+                </div>
+
+                <div class="card-footer-row">
+                  <div class="price-display">
+                    <span class="price price-100">₹90</span>
+                    <span class="price price-500">₹360</span>
+                    <span class="price price-750">₹510</span>
+                  </div>
+                  <label for="cart-toggle" class="btn-add-cart" role="button" tabindex="0">Add to Cart</label>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 7: Choco Bite -->
+          <article class="flavour-card cat-round">
+            <div class="card-media">
+              <img src="assets/Choco-Bite-768-x-900.jpg" alt="Choco Bite Ice Cream" loading="lazy" />
+              <span class="card-badge badge-round">Round The Year</span>
+              <a href="#modal-choco-bite" class="card-eye-btn" title="Quick View Choco Bite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Quick View</a>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <h3>Choco Bite</h3>
+                <a href="#modal-choco-bite" class="info-link">Ingredients</a>
+              </div>
+              <p class="tasting-note">Velvety dark cocoa base layered with crisp chocolate flakes.</p>
+
+              <div class="size-selector">
+                <input type="radio" name="size-choco" id="choco-100" class="size-radio" />
+                <input type="radio" name="size-choco" id="choco-500" class="size-radio" checked />
+                <input type="radio" name="size-choco" id="choco-750" class="size-radio" />
+
+                <div class="size-pills">
+                  <label for="choco-100">100ml Cup</label>
+                  <label for="choco-500">500ml Tub</label>
+                  <label for="choco-750">750ml Pack</label>
+                </div>
+
+                <div class="card-footer-row">
+                  <div class="price-display">
+                    <span class="price price-100">₹85</span>
+                    <span class="price price-500">₹340</span>
+                    <span class="price price-750">₹480</span>
+                  </div>
+                  <label for="cart-toggle" class="btn-add-cart" role="button" tabindex="0">Add to Cart</label>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 8: Mango No Added Sugar -->
+          <article class="flavour-card cat-sugarfree">
+            <div class="card-media">
+              <img src="assets/500GM_Ice-Cream-Container_Amrakhand_Lid-2-300x300.jpg" alt="Mango No Added Sugar Ice Cream" loading="lazy" />
+              <span class="card-badge badge-sugarfree">No Added Sugar</span>
+              <a href="#modal-sugarfree-mango" class="card-eye-btn" title="Quick View Mango No Added Sugar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Quick View</a>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <h3>Mango No Added Sugar</h3>
+                <a href="#modal-sugarfree-mango" class="info-link">Ingredients</a>
+              </div>
+              <p class="tasting-note">Pure Ratnagiri mango sweetness with zero refined cane sugar.</p>
+
+              <div class="size-selector">
+                <input type="radio" name="size-sfmango" id="sfmango-100" class="size-radio" />
+                <input type="radio" name="size-sfmango" id="sfmango-500" class="size-radio" checked />
+                <input type="radio" name="size-sfmango" id="sfmango-750" class="size-radio" />
+
+                <div class="size-pills">
+                  <label for="sfmango-100">100ml Cup</label>
+                  <label for="sfmango-500">500ml Tub</label>
+                  <label for="sfmango-750">750ml Pack</label>
+                </div>
+
+                <div class="card-footer-row">
+                  <div class="price-display">
+                    <span class="price price-100">₹105</span>
+                    <span class="price price-500">₹410</span>
+                    <span class="price price-750">₹580</span>
+                  </div>
+                  <label for="cart-toggle" class="btn-add-cart" role="button" tabindex="0">Add to Cart</label>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 9: Kesar Pista (Festive Special) -->
+          <article class="flavour-card cat-festive">
+            <div class="card-media">
+              <img src="assets/Orange-Pistachio_Lid.jpg" alt="Kesar Pista Festive Ice Cream" loading="lazy" />
+              <span class="card-badge badge-festive">Festive Special</span>
+              <a href="#modal-kesar-pista" class="card-eye-btn" title="Quick View Kesar Pista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Quick View</a>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <h3>Orange Pistachio</h3>
+                <a href="#modal-kesar-pista" class="info-link">Ingredients</a>
+              </div>
+              <p class="tasting-note">Zesty Mandarin orange puree paired with crunchy roasted pistachios.</p>
+
+              <div class="size-selector">
+                <input type="radio" name="size-kesar" id="kesar-100" class="size-radio" />
+                <input type="radio" name="size-kesar" id="kesar-500" class="size-radio" checked />
+                <input type="radio" name="size-kesar" id="kesar-750" class="size-radio" />
+
+                <div class="size-pills">
+                  <label for="kesar-100">100ml Cup</label>
+                  <label for="kesar-500">500ml Tub</label>
+                  <label for="kesar-750">750ml Pack</label>
+                </div>
+
+                <div class="card-footer-row">
+                  <div class="price-display">
+                    <span class="price price-100">₹95</span>
+                    <span class="price price-500">₹385</span>
+                    <span class="price price-750">₹545</span>
+                  </div>
+                  <label for="cart-toggle" class="btn-add-cart" role="button" tabindex="0">Add to Cart</label>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 10: Malai Magic (Friday Funday) -->
+          <article class="flavour-card cat-friday">
+            <div class="card-media">
+              <img src="assets/500GM_Ice-Cream-Container_Choco-Cream_Lid.jpg" alt="Malai Magic Ice Cream" loading="lazy" />
+              <span class="card-badge badge-friday">Friday Funday</span>
+              <a href="#modal-malai-magic" class="card-eye-btn" title="Quick View Malai Magic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Quick View</a>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <h3>Malai Magic</h3>
+                <a href="#modal-malai-magic" class="info-link">Ingredients</a>
+              </div>
+              <p class="tasting-note">Our purest double-cream malai base—rich, nostalgic, and velvety.</p>
+
+              <div class="size-selector">
+                <input type="radio" name="size-malai" id="malai-100" class="size-radio" />
+                <input type="radio" name="size-malai" id="malai-500" class="size-radio" checked />
+                <input type="radio" name="size-malai" id="malai-750" class="size-radio" />
+
+                <div class="size-pills">
+                  <label for="malai-100">100ml Cup</label>
+                  <label for="malai-500">500ml Tub</label>
+                  <label for="malai-750">750ml Pack</label>
+                </div>
+
+                <div class="card-footer-row">
+                  <div class="price-display">
+                    <span class="price price-100">₹80</span>
+                    <span class="price price-500">₹320</span>
+                    <span class="price price-750">₹450</span>
+                  </div>
+                  <label for="cart-toggle" class="btn-add-cart" role="button" tabindex="0">Add to Cart</label>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 11: Gajar Halwa -->
+          <article class="flavour-card cat-festive">
+            <div class="card-media">
+              <img src="assets/500g_Tub-Label_Gajar-Halwa_Lid-300x300.jpg" alt="Gajar Halwa Ice Cream" loading="lazy" />
+              <span class="card-badge badge-festive">Festive Special</span>
+              <a href="#modal-gajar-halwa" class="card-eye-btn" title="Quick View Gajar Halwa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Quick View</a>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <h3>Gajar Halwa</h3>
+                <a href="#modal-gajar-halwa" class="info-link">Ingredients</a>
+              </div>
+              <p class="tasting-note">Slow-simmered winter red carrots with cardamom, khoya, and cashews.</p>
+
+              <div class="size-selector">
+                <input type="radio" name="size-gajar" id="gajar-100" class="size-radio" />
+                <input type="radio" name="size-gajar" id="gajar-500" class="size-radio" checked />
+                <input type="radio" name="size-gajar" id="gajar-750" class="size-radio" />
+
+                <div class="size-pills">
+                  <label for="gajar-100">100ml Cup</label>
+                  <label for="gajar-500">500ml Tub</label>
+                  <label for="gajar-750">750ml Pack</label>
+                </div>
+
+                <div class="card-footer-row">
+                  <div class="price-display">
+                    <span class="price price-100">₹95</span>
+                    <span class="price price-500">₹380</span>
+                    <span class="price price-750">₹540</span>
+                  </div>
+                  <label for="cart-toggle" class="btn-add-cart" role="button" tabindex="0">Add to Cart</label>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 12: Spicy Guava -->
+          <article class="flavour-card cat-friday">
+            <div class="card-media">
+              <img src="assets/Spicy-Guava-1-300x300.png" alt="Spicy Guava Ice Cream" loading="lazy" />
+              <span class="card-badge badge-friday">Friday Funday</span>
+              <a href="#modal-spicy-guava" class="card-eye-btn" title="Quick View Spicy Guava"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Quick View</a>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <h3>Spicy Guava</h3>
+                <a href="#modal-spicy-guava" class="info-link">Ingredients</a>
+              </div>
+              <p class="tasting-note">Pink Allahabad guavas finished with a tangy pinch of chilli &amp; salt.</p>
+
+              <div class="size-selector">
+                <input type="radio" name="size-guava" id="guava-100" class="size-radio" />
+                <input type="radio" name="size-guava" id="guava-500" class="size-radio" checked />
+                <input type="radio" name="size-guava" id="guava-750" class="size-radio" />
+
+                <div class="size-pills">
+                  <label for="guava-100">100ml Cup</label>
+                  <label for="guava-500">500ml Tub</label>
+                  <label for="guava-750">750ml Pack</label>
+                </div>
+
+                <div class="card-footer-row">
+                  <div class="price-display">
+                    <span class="price price-100">₹85</span>
+                    <span class="price price-500">₹340</span>
+                    <span class="price price-750">₹480</span>
+                  </div>
+                  <label for="cart-toggle" class="btn-add-cart" role="button" tabindex="0">Add to Cart</label>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
+      </div>
     </section>
+
+    <!-- =====================================================================
+         6. "TREE TO TREAT" & FOUNDER LEGACY SPLIT SECTION
+    ====================================================================== -->
+    <section id="tree-to-treat" class="legacy-section">
+      <div class="container">
+        <div id="our-legacy" class="legacy-grid">
+          <div class="legacy-story">
+            <span class="section-kicker">Our Heritage · Est. 1984</span>
+            <h2>From a Fruit Vendor’s Son to India’s Favourite Ice Cream</h2>
+            <blockquote class="founder-quote">
+              “If I want to sell ice cream, I will invest in trees.”
+              <cite>— Late Shri Raghunandan Kamath, Founder (The Ice Cream Man of India)</cite>
+            </blockquote>
+            <p>
+              Growing up in Mulki, Karnataka, Raghunandan Kamath learned how to spot the ripest fruits
+              at a glance. When he opened the first Naturals parlour in Juhu, Mumbai in 1984, he brought
+              that exact orchard discipline to ice cream—partnering directly with farmers so every scoop
+              tastes just like biting into the fresh fruit.
+            </p>
+            <div class="legacy-metrics">
+              <div>
+                <strong>165+</strong>
+                <span>Parlours Across India</span>
+              </div>
+              <div>
+                <strong>40+ yrs</strong>
+                <span>Artisanal Craft</span>
+              </div>
+              <div>
+                <strong>100%</strong>
+                <span>Real Fruit Pulp</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sourcing-card">
+            <div class="sourcing-photo">
+              <img src="assets/farmer.png" alt="Indian orchard farmer partnering with Naturals" loading="lazy" />
+            </div>
+            <div class="sourcing-header">
+              <span class="pill-badge pill-mint">Orchard-to-Cone Map</span>
+              <h3>Where Our Fruits Come From</h3>
+            </div>
+            <ul class="sourcing-list">
+              <li>
+                <span class="pin-badge">01</span>
+                <div>
+                  <strong>Saswad, Maharashtra</strong>
+                  <p>GI-grade Sitaphal (Custard Apples), hand-pulped within 24 hours of picking.</p>
+                </div>
+              </li>
+              <li>
+                <span class="pin-badge">02</span>
+                <div>
+                  <strong>Ratnagiri &amp; Devgad, Konkan</strong>
+                  <p>Authentic Alphonso (Hapus) mangoes celebrated for their saffron aroma.</p>
+                </div>
+              </li>
+              <li>
+                <span class="pin-badge">03</span>
+                <div>
+                  <strong>Coastal Kerala &amp; Karnataka</strong>
+                  <p>Young tender coconuts harvested for their soft malai and sweet water.</p>
+                </div>
+              </li>
+              <li>
+                <span class="pin-badge">04</span>
+                <div>
+                  <strong>Mahabaleshwar Hills</strong>
+                  <p>Juicy winter strawberries and mulberries picked fresh at dawn.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. FRANCHISE & STORE LOCATOR CALLOUT BANNER (With Boat Zoom Banner)
+    ====================================================================== -->
+    <section id="franchise" class="callout-section">
+      <div class="container">
+        <div class="franchise-hero-banner">
+          <img src="assets/boat.png" alt="Trees Give Joy. We Bring It To You. Naturals Franchise" loading="lazy" />
+        </div>
+        <div class="callout-grid">
+          <!-- Store Locator Card -->
+          <div class="locator-callout">
+            <span class="pill-badge pill-gold">165+ Parlours</span>
+            <h2>Craving a Fresh Scoop Right Now?</h2>
+            <p>
+              Visit your neighbourhood Naturals parlour across Mumbai, Pune, Bengaluru, Delhi-NCR,
+              Hyderabad, and 15+ cities for freshly scooped cones and party tubs.
+            </p>
+            <div class="city-chips">
+              <span>Mumbai</span>
+              <span>Pune</span>
+              <span>Bengaluru</span>
+              <span>Delhi NCR</span>
+              <span>Hyderabad</span>
+            </div>
+            <a href="#store-locator" class="btn btn-primary">Open Store Locator</a>
+          </div>
+
+          <!-- Pure-HTML Franchise Inquiry Form -->
+          <div class="franchise-card">
+            <span class="section-kicker">Partner With Us</span>
+            <h3>Franchise Inquiry</h3>
+            <p class="franchise-sub">Bring India’s most loved artisanal ice cream parlour to your city.</p>
+
+            <form class="franchise-form" action="#franchise-submitted">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="fr-name">Full Name</label>
+                  <input type="text" id="fr-name" name="name" placeholder="Aarav Deshmukh" required minlength="2" />
+                </div>
+                <div class="form-group">
+                  <label for="fr-city">Preferred City</label>
+                  <input type="text" id="fr-city" name="city" placeholder="Pune / Bengaluru" required minlength="2" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="fr-email">Email Address</label>
+                  <input type="email" id="fr-email" name="email" placeholder="you@example.com" required />
+                </div>
+                <div class="form-group">
+                  <label for="fr-phone">Phone Number</label>
+                  <input type="tel" id="fr-phone" name="phone" placeholder="+91 98765 43210" pattern="[+0-9\s\-]{10,15}" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="fr-space">Retail Space Availability</label>
+                <select id="fr-space" name="space" required>
+                  <option value="" disabled selected>Select carpet area (sq. ft.)</option>
+                  <option value="300-500">300 – 500 sq. ft. (Kiosk / High Street)</option>
+                  <option value="500-900">500 – 900 sq. ft. (Neighbourhood Parlour)</option>
+                  <option value="900+">900+ sq. ft. (Flagship Lounge)</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-dark btn-full">Submit Franchise Request</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. INGREDIENT STORY (1. Milk, 2. Fruits, 3. Sugar + Ice Cream Strip)
+    ====================================================================== -->
+    <section id="ingredient_story" class="philosophy-strip" aria-label="Ingredient Story">
+      <div class="container">
+        <div class="ingredient-story-heading">
+          <span class="section-kicker">Pure &amp; Honest</span>
+          <h2>Ingredient Story</h2>
+        </div>
+        <div class="philosophy-grid">
+          <div class="philosophy-card">
+            <div class="philosophy-icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none">
+                <circle cx="20" cy="20" r="19" fill="#E8F3EC" />
+                <path d="M20 10C20 10 13 18.2 13 23C13 26.866 16.134 30 20 30C23.866 30 27 26.866 27 23C27 18.2 20 10 20 10Z" fill="#1E6B3B" />
+                <path d="M17 23.5C17 25.2 18.3 26.5 20 26.5" stroke="#FAF8F4" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div>
+              <h3>1. Pure Milk</h3>
+              <p>The milk that goes into Naturals ice cream comes from the same vendor for over four decades now—rich, creamy, and consistent.</p>
+            </div>
+          </div>
+
+          <div class="philosophy-card">
+            <div class="philosophy-icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none">
+                <circle cx="20" cy="20" r="19" fill="#E8F3EC" />
+                <path d="M20 10C15 13 13 17.5 14 22.5C14.8 26 17.2 28 20 28.5C22.8 28 25.2 26 26 22.5C27 17.5 25 13 20 10Z" fill="#1E6B3B" />
+                <path d="M20 10C21.5 8 24 7.5 26 8.5" stroke="#E59A24" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div>
+              <h3>2. Real Fruits</h3>
+              <p>Fruit is in the DNA of Naturals Ice Cream. We go to great lengths to source fresh fruits only from their most popular locations.</p>
+            </div>
+          </div>
+
+          <div class="philosophy-card">
+            <div class="philosophy-icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none">
+                <circle cx="20" cy="20" r="19" fill="#E8F3EC" />
+                <rect x="13" y="13" width="14" height="14" rx="3" transform="rotate(15 20 20)" fill="#E59A24" />
+                <path d="M16 20H24M20 16V24" stroke="#FAF8F4" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div>
+              <h3>3. Pharma Sugar</h3>
+              <p>We use pharma sugar, so fine and pure that it’s certified for medicines—ensuring only the best makes its way into our scoops.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       8. COMPREHENSIVE MULTI-COLUMN FOOTER
+  ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <span class="brand-name">NATURALS</span>
+            <span class="brand-tagline">Taste the Original</span>
+          </div>
+          <p>
+            Crafted by Kamaths Ourtimes Ice Creams Pvt. Ltd. since 1984. We believe great ice cream
+            needs nothing more than real fruits, pure milk, and natural sugar.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Flavour Categories</h4>
+          <ul>
+            <li><a href="#flavours">Round The Year</a></li>
+            <li><a href="#flavours">Seasonal Specials</a></li>
+            <li><a href="#flavours">Festive Collection</a></li>
+            <li><a href="#flavours">Friday Funday</a></li>
+            <li><a href="#flavours">No Added Sugar</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#modal-sitaphal">Nutritional Info</a></li>
+            <li><a href="#tree-to-treat">Ingredient Story</a></li>
+            <li><a href="#our-legacy">Farmer CSR</a></li>
+            <li><a href="#franchise">Careers &amp; Franchise</a></li>
+            <li><a href="#store-locator">Store Locator</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Customer Care</h4>
+          <ul class="contact-list">
+            <li><strong>Helpline:</strong> 1800-22-1984 (Toll Free)</li>
+            <li><strong>Email:</strong> customercare@naturalicecreams.in</li>
+            <li><strong>HQ:</strong> Plot 55 ABCD, Kandivali (W), Mumbai 400067</li>
+            <li><strong>Hours:</strong> 10:00 AM – 11:30 PM Daily</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Naturals Ice Cream Clone Showcase. Built with pure HTML5 &amp; CSS3 (zero JavaScript).</p>
+        <p>FSSAI Lic. No. 10012022000184 · Handcrafted in India</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       SLIDE-OUT SHOPPING CART DRAWER (Pure-CSS Checkbox Toggle)
+  ====================================================================== -->
+  <label for="cart-toggle" class="cart-backdrop" aria-label="Close shopping cart"></label>
+  <aside class="cart-drawer" aria-label="Shopping Cart">
+    <input type="checkbox" id="checkout-confirm" class="sr-only" />
+
+    <div class="cart-header">
+      <div>
+        <h3>Your Ice Cream Box</h3>
+        <small>Packed with food-grade dry ice</small>
+      </div>
+      <label for="cart-toggle" class="cart-close" role="button" tabindex="0" aria-label="Close cart">✕</label>
+    </div>
+
+    <div class="cart-items">
+      <div class="cart-item">
+        <img src="assets/Sitaphal_Lid.jpg" alt="Sitaphal Tub" />
+        <div class="cart-item-info">
+          <h4>Sitaphal (Custard Apple)</h4>
+          <span class="cart-item-meta">500ml Tub · Qty: 1</span>
+          <strong class="cart-item-price">₹360</strong>
+        </div>
+      </div>
+
+      <div class="cart-item">
+        <img src="assets/Mango_Lid-1.jpg" alt="Alphonso Mango Tub" />
+        <div class="cart-item-info">
+          <h4>Alphonso Mango</h4>
+          <span class="cart-item-meta">500ml Tub · Qty: 1</span>
+          <strong class="cart-item-price">₹380</strong>
+        </div>
+      </div>
+
+      <div class="promo-box">
+        <label for="promo-code">Promo Code (try <code>ORIGINAL10</code>)</label>
+        <div class="promo-input-row">
+          <input type="text" id="promo-code" placeholder="Enter ORIGINAL10" pattern="ORIGINAL10" />
+          <span class="promo-status">Applied!</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cart-summary">
+      <div class="summary-row">
+        <span>Subtotal (2 tubs)</span>
+        <span>₹740</span>
+      </div>
+      <div class="summary-row">
+        <span>Dry-Ice Insulated Delivery</span>
+        <span class="free-tag">FREE</span>
+      </div>
+      <div class="summary-row total-row">
+        <span>Total Payable</span>
+        <strong>₹740</strong>
+      </div>
+
+      <label for="checkout-confirm" class="btn btn-primary btn-full checkout-btn" role="button" tabindex="0">
+        Proceed to Checkout
+      </label>
+
+      <div class="checkout-success-panel">
+        <div class="success-icon">✓</div>
+        <h4>Order Confirmed! #NAT-8419</h4>
+        <p>Your insulated dry-ice box is being packed fresh at your nearest parlour.</p>
+        <label for="checkout-confirm" class="btn btn-outline-dark btn-sm">Back to Cart</label>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       CSS :TARGET MODALS — PRODUCT QUICK-VIEW & STORE LOCATOR
+  ====================================================================== -->
+  <!-- Modal: Sitaphal -->
+  <div id="modal-sitaphal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="title-sitaphal">
+    <a href="#close" class="modal-backdrop" aria-label="Close modal"></a>
+    <div class="modal-card">
+      <a href="#close" class="modal-close" aria-label="Close modal">✕</a>
+      <span class="pill-badge pill-mint">Seasonal · Saswad Orchard</span>
+      <h3 id="title-sitaphal">Sitaphal (Custard Apple)</h3>
+      <p class="modal-story">
+        Sourced from family-run orchards in Saswad near Pune, every custard apple is hand-peeled
+        and de-seeded in our cold-room facility so its natural grainy pulp stays intact.
+      </p>
+      <div class="nutrition-box">
+        <h4>Ingredients &amp; Nutrition (Per 100ml)</h4>
+        <p class="ingredients-line"><strong>Ingredients:</strong> Fresh Sitaphal Pulp (38%), Pasteurized Milk, Cream, Natural Cane Sugar.</p>
+        <div class="nutrition-grid">
+          <div><span>Energy</span><strong>182 kcal</strong></div>
+          <div><span>Protein</span><strong>3.4 g</strong></div>
+          <div><span>Carbs</span><strong>24.1 g</strong></div>
+          <div><span>Total Fat</span><strong>8.2 g</strong></div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <a href="#close" class="btn btn-outline-dark">Keep Browsing</a>
+        <label for="cart-toggle" class="btn btn-primary">Add 500ml Tub · ₹360</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Tender Coconut -->
+  <div id="modal-tender-coconut" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="title-coconut">
+    <a href="#close" class="modal-backdrop" aria-label="Close modal"></a>
+    <div class="modal-card">
+      <a href="#close" class="modal-close" aria-label="Close modal">✕</a>
+      <span class="pill-badge pill-mint">Round The Year · Kerala Coast</span>
+      <h3 id="title-coconut">Tender Coconut</h3>
+      <p class="modal-story">
+        Our all-time bestseller combines sweet coastal coconut water and tender, spoonable malai
+        chunks into a cooling, delicately nutty cream.
+      </p>
+      <div class="nutrition-box">
+        <h4>Ingredients &amp; Nutrition (Per 100ml)</h4>
+        <p class="ingredients-line"><strong>Ingredients:</strong> Tender Coconut Malai (34%), Coconut Water, Pure Milk, Cane Sugar.</p>
+        <div class="nutrition-grid">
+          <div><span>Energy</span><strong>168 kcal</strong></div>
+          <div><span>Protein</span><strong>3.1 g</strong></div>
+          <div><span>Carbs</span><strong>19.5 g</strong></div>
+          <div><span>Total Fat</span><strong>8.6 g</strong></div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <a href="#close" class="btn btn-outline-dark">Keep Browsing</a>
+        <label for="cart-toggle" class="btn btn-primary">Add 500ml Tub · ₹340</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Alphonso Mango -->
+  <div id="modal-alphonso" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="title-alphonso">
+    <a href="#close" class="modal-backdrop" aria-label="Close modal"></a>
+    <div class="modal-card">
+      <a href="#close" class="modal-close" aria-label="Close modal">✕</a>
+      <span class="pill-badge pill-gold">Seasonal · Ratnagiri GI</span>
+      <h3 id="title-alphonso">Alphonso Mango</h3>
+      <p class="modal-story">
+        Made exclusively with GI-tagged Ratnagiri Alphonso mangoes ripened naturally in hay stacks—no
+        synthetic essence or food colouring added.
+      </p>
+      <div class="nutrition-box">
+        <h4>Ingredients &amp; Nutrition (Per 100ml)</h4>
+        <p class="ingredients-line"><strong>Ingredients:</strong> Ratnagiri Alphonso Pulp (40%), Pure Milk, Cream, Cane Sugar.</p>
+        <div class="nutrition-grid">
+          <div><span>Energy</span><strong>188 kcal</strong></div>
+          <div><span>Protein</span><strong>3.2 g</strong></div>
+          <div><span>Carbs</span><strong>25.4 g</strong></div>
+          <div><span>Total Fat</span><strong>8.1 g</strong></div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <a href="#close" class="btn btn-outline-dark">Keep Browsing</a>
+        <label for="cart-toggle" class="btn btn-primary">Add 500ml Tub · ₹380</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Roasted Almond -->
+  <div id="modal-roasted-almond" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="title-almond">
+    <a href="#close" class="modal-backdrop" aria-label="Close modal"></a>
+    <div class="modal-card">
+      <a href="#close" class="modal-close" aria-label="Close modal">✕</a>
+      <span class="pill-badge pill-mint">Round The Year</span>
+      <h3 id="title-almond">Roasted Almond</h3>
+      <p class="modal-story">
+        Whole almonds are slow-roasted in small kettles until golden, then folded into our signature
+        sweet-cream base for an irresistible nutty crunch in every bite.
+      </p>
+      <div class="nutrition-box">
+        <h4>Ingredients &amp; Nutrition (Per 100ml)</h4>
+        <p class="ingredients-line"><strong>Ingredients:</strong> Roasted Almonds (18%), Pure Milk, Dairy Cream, Cane Sugar.</p>
+        <div class="nutrition-grid">
+          <div><span>Energy</span><strong>214 kcal</strong></div>
+          <div><span>Protein</span><strong>5.1 g</strong></div>
+          <div><span>Carbs</span><strong>20.2 g</strong></div>
+          <div><span>Total Fat</span><strong>12.4 g</strong></div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <a href="#close" class="btn btn-outline-dark">Keep Browsing</a>
+        <label for="cart-toggle" class="btn btn-primary">Add 500ml Tub · ₹360</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Anjeer -->
+  <div id="modal-anjeer" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="title-anjeer">
+    <a href="#close" class="modal-backdrop" aria-label="Close modal"></a>
+    <div class="modal-card">
+      <a href="#close" class="modal-close" aria-label="Close modal">✕</a>
+      <span class="pill-badge pill-mint">Round The Year</span>
+      <h3 id="title-anjeer">Anjeer (Fig)</h3>
+      <p class="modal-story">
+        Sun-dried figs are soaked overnight in fresh milk before churning, creating a caramelized,
+        crunchy-seed delight loved by connoisseurs.
+      </p>
+      <div class="nutrition-box">
+        <h4>Ingredients &amp; Nutrition (Per 100ml)</h4>
+        <p class="ingredients-line"><strong>Ingredients:</strong> Dried Figs (26%), Pure Milk, Cream, Natural Cane Sugar.</p>
+        <div class="nutrition-grid">
+          <div><span>Energy</span><strong>192 kcal</strong></div>
+          <div><span>Protein</span><strong>3.6 g</strong></div>
+          <div><span>Carbs</span><strong>26.0 g</strong></div>
+          <div><span>Total Fat</span><strong>8.0 g</strong></div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <a href="#close" class="btn btn-outline-dark">Keep Browsing</a>
+        <label for="cart-toggle" class="btn btn-primary">Add 500ml Tub · ₹350</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Kala Jamun -->
+  <div id="modal-kala-jamun" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="title-jamun">
+    <a href="#close" class="modal-backdrop" aria-label="Close modal"></a>
+    <div class="modal-card">
+      <a href="#close" class="modal-close" aria-label="Close modal">✕</a>
+      <span class="pill-badge pill-gold">Seasonal · Monsoon Special</span>
+      <h3 id="title-jamun">Kala Jamun</h3>
+      <p class="modal-story">
+        Deep-purple Indian blackberries are de-seeded and churned into a refreshing, tangy-sweet
+        sorbet-cream with a nostalgic hint of black salt.
+      </p>
+      <div class="nutrition-box">
+        <h4>Ingredients &amp; Nutrition (Per 100ml)</h4>
+        <p class="ingredients-line"><strong>Ingredients:</strong> Fresh Kala Jamun Pulp (36%), Pure Milk, Cane Sugar, Pinch of Rock Salt.</p>
+        <div class="nutrition-grid">
+          <div><span>Energy</span><strong>158 kcal</strong></div>
+          <div><span>Protein</span><strong>2.4 g</strong></div>
+          <div><span>Carbs</span><strong>23.8 g</strong></div>
+          <div><span>Total Fat</span><strong>5.9 g</strong></div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <a href="#close" class="btn btn-outline-dark">Keep Browsing</a>
+        <label for="cart-toggle" class="btn btn-primary">Add 500ml Tub · ₹360</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Choco Bite -->
+  <div id="modal-choco-bite" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="title-choco">
+    <a href="#close" class="modal-backdrop" aria-label="Close modal"></a>
+    <div class="modal-card">
+      <a href="#close" class="modal-close" aria-label="Close modal">✕</a>
+      <span class="pill-badge pill-mint">Round The Year</span>
+      <h3 id="title-choco">Choco Bite</h3>
+      <p class="modal-story">
+        Rich single-origin cocoa blended with fresh cream and generously speckled with dark
+        chocolate chunks that snap cleanly on the palate.
+      </p>
+      <div class="nutrition-box">
+        <h4>Ingredients &amp; Nutrition (Per 100ml)</h4>
+        <p class="ingredients-line"><strong>Ingredients:</strong> Dark Cocoa, Chocolate Flakes (14%), Pure Milk, Cream, Cane Sugar.</p>
+        <div class="nutrition-grid">
+          <div><span>Energy</span><strong>218 kcal</strong></div>
+          <div><span>Protein</span><strong>4.0 g</strong></div>
+          <div><span>Carbs</span><strong>24.5 g</strong></div>
+          <div><span>Total Fat</span><strong>11.6 g</strong></div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <a href="#close" class="btn btn-outline-dark">Keep Browsing</a>
+        <label for="cart-toggle" class="btn btn-primary">Add 500ml Tub · ₹340</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Mango No Added Sugar -->
+  <div id="modal-sugarfree-mango" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="title-sfmango">
+    <a href="#close" class="modal-backdrop" aria-label="Close modal"></a>
+    <div class="modal-card">
+      <a href="#close" class="modal-close" aria-label="Close modal">✕</a>
+      <span class="pill-badge pill-mint">No Added Sugar</span>
+      <h3 id="title-sfmango">Mango No Added Sugar</h3>
+      <p class="modal-story">
+        Crafted for mindful indulgence—42% real Ratnagiri Alphonso mango pulp delivers natural
+        fruit sweetness without a single gram of added cane sugar.
+      </p>
+      <div class="nutrition-box">
+        <h4>Ingredients &amp; Nutrition (Per 100ml)</h4>
+        <p class="ingredients-line"><strong>Ingredients:</strong> Alphonso Mango Pulp (42%), Pure Milk, Cream, Plant-Based Sweetener (Maltitol).</p>
+        <div class="nutrition-grid">
+          <div><span>Energy</span><strong>132 kcal</strong></div>
+          <div><span>Protein</span><strong>3.5 g</strong></div>
+          <div><span>Added Sugar</span><strong>0.0 g</strong></div>
+          <div><span>Total Fat</span><strong>7.4 g</strong></div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <a href="#close" class="btn btn-outline-dark">Keep Browsing</a>
+        <label for="cart-toggle" class="btn btn-primary">Add 500ml Tub · ₹410</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Orange Pistachio -->
+  <div id="modal-kesar-pista" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="title-kesar">
+    <a href="#close" class="modal-backdrop" aria-label="Close modal"></a>
+    <div class="modal-card">
+      <a href="#close" class="modal-close" aria-label="Close modal">✕</a>
+      <span class="pill-badge pill-gold">Festive Special</span>
+      <h3 id="title-kesar">Orange Pistachio</h3>
+      <p class="modal-story">
+        Juicy Mandarin orange puree and zest folded into pure dairy cream, studded with hand-roasted
+        green pistachios for a bright citrus-nutty finish.
+      </p>
+      <div class="nutrition-box">
+        <h4>Ingredients &amp; Nutrition (Per 100ml)</h4>
+        <p class="ingredients-line"><strong>Ingredients:</strong> Mandarin Orange Puree (14%), Orange Pulp (10%), Pistachio (2%), Pure Milk, Cane Sugar.</p>
+        <div class="nutrition-grid">
+          <div><span>Energy</span><strong>209 kcal</strong></div>
+          <div><span>Protein</span><strong>5.0 g</strong></div>
+          <div><span>Carbs</span><strong>26.0 g</strong></div>
+          <div><span>Total Fat</span><strong>9.0 g</strong></div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <a href="#close" class="btn btn-outline-dark">Keep Browsing</a>
+        <label for="cart-toggle" class="btn btn-primary">Add 500ml Tub · ₹385</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Malai Magic -->
+  <div id="modal-malai-magic" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="title-malai">
+    <a href="#close" class="modal-backdrop" aria-label="Close modal"></a>
+    <div class="modal-card">
+      <a href="#close" class="modal-close" aria-label="Close modal">✕</a>
+      <span class="pill-badge pill-mint">Friday Funday Signature</span>
+      <h3 id="title-malai">Malai Magic</h3>
+      <p class="modal-story">
+        The original foundation of every Naturals scoop—slow-simmered pure dairy malai with a
+        clean, velvety finish that pairs effortlessly with warm desserts or fresh fruit.
+      </p>
+      <div class="nutrition-box">
+        <h4>Ingredients &amp; Nutrition (Per 100ml)</h4>
+        <p class="ingredients-line"><strong>Ingredients:</strong> Farm-Fresh Milk, Rich Dairy Malai (Cream), Natural Cane Sugar.</p>
+        <div class="nutrition-grid">
+          <div><span>Energy</span><strong>195 kcal</strong></div>
+          <div><span>Protein</span><strong>4.2 g</strong></div>
+          <div><span>Carbs</span><strong>18.9 g</strong></div>
+          <div><span>Total Fat</span><strong>11.0 g</strong></div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <a href="#close" class="btn btn-outline-dark">Keep Browsing</a>
+        <label for="cart-toggle" class="btn btn-primary">Add 500ml Tub · ₹320</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Gajar Halwa -->
+  <div id="modal-gajar-halwa" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="title-gajar">
+    <a href="#close" class="modal-backdrop" aria-label="Close modal"></a>
+    <div class="modal-card">
+      <a href="#close" class="modal-close" aria-label="Close modal">✕</a>
+      <span class="pill-badge pill-gold">Festive Special</span>
+      <h3 id="title-gajar">Gajar Halwa</h3>
+      <p class="modal-story">
+        Traditional winter red carrots simmered slowly in farm-fresh milk and khoya with green
+        cardamom, then churned into a nostalgic festive ice cream.
+      </p>
+      <div class="nutrition-box">
+        <h4>Ingredients &amp; Nutrition (Per 100ml)</h4>
+        <p class="ingredients-line"><strong>Ingredients:</strong> Red Carrots (30%), Pure Milk, Khoya, Cashews, Cardamom, Cane Sugar.</p>
+        <div class="nutrition-grid">
+          <div><span>Energy</span><strong>204 kcal</strong></div>
+          <div><span>Protein</span><strong>4.1 g</strong></div>
+          <div><span>Carbs</span><strong>25.0 g</strong></div>
+          <div><span>Total Fat</span><strong>9.6 g</strong></div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <a href="#close" class="btn btn-outline-dark">Keep Browsing</a>
+        <label for="cart-toggle" class="btn btn-primary">Add 500ml Tub · ₹380</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Spicy Guava -->
+  <div id="modal-spicy-guava" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="title-guava">
+    <a href="#close" class="modal-backdrop" aria-label="Close modal"></a>
+    <div class="modal-card">
+      <a href="#close" class="modal-close" aria-label="Close modal">✕</a>
+      <span class="pill-badge pill-mint">Friday Funday Signature</span>
+      <h3 id="title-guava">Spicy Guava</h3>
+      <p class="modal-story">
+        A street-style favourite crafted from ripe pink guavas—creamy, fruity, and balanced with a
+        lively kick of red chilli and black salt.
+      </p>
+      <div class="nutrition-box">
+        <h4>Ingredients &amp; Nutrition (Per 100ml)</h4>
+        <p class="ingredients-line"><strong>Ingredients:</strong> Pink Guava Pulp (36%), Pure Milk, Cane Sugar, Chilli &amp; Black Salt.</p>
+        <div class="nutrition-grid">
+          <div><span>Energy</span><strong>162 kcal</strong></div>
+          <div><span>Protein</span><strong>2.5 g</strong></div>
+          <div><span>Carbs</span><strong>24.6 g</strong></div>
+          <div><span>Total Fat</span><strong>5.8 g</strong></div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <a href="#close" class="btn btn-outline-dark">Keep Browsing</a>
+        <label for="cart-toggle" class="btn btn-primary">Add 500ml Tub · ₹340</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Store Locator -->
+  <div id="store-locator" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="title-locator">
+    <a href="#close" class="modal-backdrop" aria-label="Close store locator"></a>
+    <div class="modal-card modal-wide">
+      <a href="#close" class="modal-close" aria-label="Close store locator">✕</a>
+      <span class="pill-badge pill-mint">165+ Parlours Pan-India</span>
+      <h3 id="title-locator">Find Your Nearest Naturals Parlour</h3>
+      <p class="modal-story">Walk in for freshly scooped waffle cones, or pick up insulated party tubs.</p>
+
+      <div class="outlet-grid">
+        <div class="outlet-card">
+          <span class="city-tag">Mumbai (Flagship)</span>
+          <h4>Juhu Tara Road</h4>
+          <p>Plot 19, Juhu Scheme, Next to JW Marriott, Mumbai 400049</p>
+          <small>Open: 11:00 AM – 1:00 AM</small>
+        </div>
+
+        <div class="outlet-card">
+          <span class="city-tag">Pune</span>
+          <h4>FC Road, Deccan</h4>
+          <p>Fergusson College Road, Near Goodluck Chowk, Pune 411004</p>
+          <small>Open: 11:00 AM – 12:30 AM</small>
+        </div>
+
+        <div class="outlet-card">
+          <span class="city-tag">Bengaluru</span>
+          <h4>Indiranagar 100ft Rd</h4>
+          <p>HAL 2nd Stage, 100 Feet Road, Indiranagar, Bengaluru 560038</p>
+          <small>Open: 11:00 AM – 1:00 AM</small>
+        </div>
+
+        <div class="outlet-card">
+          <span class="city-tag">Delhi NCR</span>
+          <h4>Connaught Place</h4>
+          <p>Block M-38, Outer Circle, Connaught Place, New Delhi 110001</p>
+          <small>Open: 11:00 AM – 12:00 AM</small>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <a href="#close" class="btn btn-primary">Done</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Franchise Form Confirmation -->
+  <div id="franchise-submitted" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="title-franchise-ok">
+    <a href="#close" class="modal-backdrop" aria-label="Close confirmation"></a>
+    <div class="modal-card">
+      <a href="#close" class="modal-close" aria-label="Close confirmation">✕</a>
+      <span class="pill-badge pill-mint">Inquiry Received</span>
+      <h3 id="title-franchise-ok">Thank You for Reaching Out!</h3>
+      <p class="modal-story">
+        Our Franchise Partnerships team will review your city and retail space details and get back
+        to you within 3 business days.
+      </p>
+      <div class="modal-actions">
+        <a href="#close" class="btn btn-primary">Back to Page</a>
+      </div>
+    </div>
+  </div>
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/911800221984" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Chat with Naturals on WhatsApp" title="Order or inquire on WhatsApp">
+    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M16 3C8.82 3 3 8.82 3 16C3 18.42 3.66 20.69 4.82 22.63L3.1 28.9L9.53 27.21C11.41 28.26 13.63 28.86 16 28.86C23.18 28.86 29 23.04 29 15.86C29 8.68 23.18 3 16 3Z" fill="#1E6B3B" />
+      <path d="M22.3 19.3C21.96 19.13 20.28 18.3 19.97 18.19C19.66 18.08 19.43 18.02 19.2 18.36C18.97 18.7 18.32 19.47 18.12 19.7C17.92 19.93 17.72 19.96 17.38 19.79C17.04 19.62 15.95 19.26 14.66 18.11C13.65 17.21 12.97 16.1 12.77 15.76C12.57 15.42 12.75 15.23 12.92 15.06C13.07 14.91 13.26 14.66 13.43 14.46C13.6 14.26 13.66 14.12 13.77 13.89C13.88 13.66 13.83 13.46 13.74 13.29C13.66 13.12 12.97 11.44 12.69 10.76C12.42 10.1 12.14 10.19 11.93 10.18H11.28C11.05 10.18 10.68 10.27 10.37 10.61C10.06 10.95 9.18 11.78 9.18 13.46C9.18 15.14 10.4 16.77 10.57 17C10.74 17.23 12.97 20.67 16.39 22.15C17.2 22.5 17.84 22.71 18.33 22.87C19.15 23.13 19.89 23.09 20.48 23C21.14 22.9 22.5 22.17 22.78 21.37C23.06 20.57 23.06 19.89 22.98 19.75C22.9 19.61 22.64 19.47 22.3 19.3Z" fill="#FFFFFF" />
+    </svg>
+  </a>
 </body>
 </html>
